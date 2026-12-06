@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en-GB" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arangan Rishikesh Thiruppathi | Electrical design engineer</title>
+  <meta name="description" content="Electrical design engineer in Manchester. I design substations and HV/EHV cable systems for battery storage and renewable grid connections, and build free open-source tools for power engineers.">
+  <link rel="canonical" href="https://aranganrishikesh.github.io/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aranganrishikesh.github.io/">
+  <meta property="og:title" content="Arangan Rishikesh Thiruppathi | Electrical design engineer">
+  <meta property="og:description" content="Substation and cable design for UK grid connections, 33 kV to 400 kV. Plus free, open-source tools for power engineers.">
+  <meta property="og:image" content="https://aranganrishikesh.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#18211F">
+  <meta name="color-scheme" content="light dark">
+
+  <!-- Set the theme before anything paints, so there is no flash -->
+  <script>
+    (function () {
+      var theme = "light";
+      try {
+        theme = localStorage.getItem("theme") ||
+          (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+      } catch (e) {}
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wdth,wght@75..125,200..900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#work">Skip to content</a>
+
+  <!-- ===================================================== MASTHEAD -->
+  <header class="masthead" id="masthead">
+    <a class="brand" href="#top" aria-label="Arangan Rishikesh Thiruppathi, back to top">
+      <svg class="brand__mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1v6M12 17v6"/><rect x="6" y="7" width="12" height="10"/></svg>
+      <span class="brand__name">Arangan Rishikesh</span>
+    </a>
+
+    <nav class="nav" aria-label="Sections">
+      <a href="#work" data-spy="work">Design</a>
+      <a href="#tools" data-spy="tools">Tools</a>
+      <a href="#experience" data-spy="experience">Experience</a>
+      <a href="#contact" data-spy="contact">Contact</a>
+      <span class="nav__indicator" aria-hidden="true"></span>
+    </nav>
+
+    <div class="masthead__actions">
+      <button class="kbd-button" type="button" data-open-palette aria-keyshortcuts="Control+K Meta+K">
+        <span class="kbd-button__label">Jump to</span>
+        <kbd><span data-mod>Ctrl</span> K</kbd>
+      </button>
+      <button class="theme-switch" type="button" id="theme-switch" aria-pressed="false">
+        <span class="theme-switch__track" aria-hidden="true"><span class="theme-switch__knob"></span></span>
+        <span class="visually-hidden">Dark theme</span>
+      </button>
+    </div>
+    <span class="masthead__progress" aria-hidden="true"></span>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================== HERO / MIMIC PANEL -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__spot" aria-hidden="true"></div>
+
+      <div class="hero__inner">
+        <div class="readouts">
+          <p class="readout">
+            <span class="readout__label">Manchester</span>
+            <span class="readout__value" id="clock">--:--</span>
+          </p>
+          <div class="readout readout--grid" id="grid-mix" hidden>
+            <p class="readout__label">GB electricity right now</p>
+            <div class="mix" role="img" aria-label="Current GB generation mix">
+              <div class="mix__bar" id="mix-bar"></div>
+            </div>
+            <p class="mix__legend" id="mix-legend"></p>
+            <p class="mix__source"><a href="https://carbonintensity.org.uk" target="_blank" rel="noopener">Carbon Intensity API</a>, updated every 30 minutes</p>
+          </div>
+        </div>
+
+        <img class="hero__photo" src="assets/photo.jpg" alt="Arangan Rishikesh Thiruppathi" width="104" height="104" onerror="this.remove()">
+
+        <h1 class="hero__name" id="hero-title" aria-label="Arangan Rishikesh Thiruppathi">
+          <span class="hero__line" data-split>Arangan Rishikesh</span>
+          <span class="hero__line hero__line--dim" data-split>Thiruppathi</span>
+        </h1>
+
+        <div class="hero__intro">
+          <div>
+            <p class="hero__role">Electrical design engineer at H&amp;MV Engineering</p>
+            <p class="hero__lede">I design the substations and cable systems that connect batteries and renewables to the UK grid, from 33&nbsp;kV to 400&nbsp;kV. Outside work, I write software: free, open-source tools for engineers who work with network data.</p>
+          </div>
+          <div class="hero__ctas">
+            <a class="btn btn--signal" href="#contact">Get in touch</a>
+            <a class="btn btn--ghost" href="https://github.com/aranganrishikesh" target="_blank" rel="noopener">See my code on GitHub</a>
+          </div>
+        </div>
+
+        <!-- Single-line diagram: each feeder is a section of the site -->
+        <figure class="sld" aria-labelledby="sld-caption">
+          <svg class="sld__drawing" viewBox="0 0 1200 300" role="group" aria-labelledby="sld-caption">
+            <defs>
+              <linearGradient id="bus-glow" x1="0" x2="1">
+                <stop offset="0" stop-color="#F2A900" stop-opacity="0"/>
+                <stop offset=".5" stop-color="#FFD25A" stop-opacity=".9"/>
+                <stop offset="1" stop-color="#F2A900" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+
+            <g class="sld__dead">
+              <path d="M20 48 H150"/>
+              <circle cx="172" cy="48" r="22"/>
+              <circle cx="204" cy="48" r="22"/>
+              <path d="M226 48 H262 V110"/>
+              <path class="sld__bus" d="M262 110 H1170"/>
+              <path class="sld__spare" d="M1110 110 V150 M1098 150 h24 v24 h-24 z M1110 174 V206"/>
+            </g>
+
+            <g class="sld__live" aria-hidden="true">
+              <path pathLength="1" class="live live--in" d="M20 48 H150"/>
+              <path pathLength="1" class="live live--tx" d="M226 48 H262 V110"/>
+              <path pathLength="1" class="live live--bus sld__bus" d="M262 110 H1170"/>
+              <!-- power flow: moving dashes once energised -->
+              <path class="flow" d="M20 48 H150"/>
+              <path class="flow" d="M226 48 H262 V110"/>
+              <path class="flow flow--bus" d="M262 110 H1170"/>
+              <rect class="sweep" x="262" y="104" width="160" height="12" fill="url(#bus-glow)"/>
+            </g>
+
+            <g class="sld__labels" aria-hidden="true">
+              <text x="20" y="30">400 kV grid</text>
+              <text x="150" y="92">400/33 kV</text>
+              <text x="1170" y="96" text-anchor="end">33 kV busbar</text>
+              <text class="sld__spare-label" x="1110" y="232" text-anchor="middle">Spare bay</text>
+            </g>
+
+            <a class="feeder" href="#work" data-target="work">
+              <title>What I design</title>
+              <path class="feeder__line" d="M340 110 V150 M340 174 V206"/>
+              <path pathLength="1" class="feeder__live" d="M340 110 V206"/>
+              <rect class="feeder__cb" x="328" y="150" width="24" height="24"/>
+              <path class="feeder__term" d="M330 206 h20 l-10 14 z"/>
+              <text class="feeder__name" x="340" y="250" text-anchor="middle">What I design</text>
+              <text class="feeder__sub" x="340" y="274" text-anchor="middle">Substations and cables</text>
+              <rect class="feeder__hit" x="252" y="112" width="176" height="180" rx="10"/>
+            </a>
+            <a class="feeder" href="#tools" data-target="tools">
+              <title>Open-source tools</title>
+              <path class="feeder__line" d="M540 110 V150 M540 174 V206"/>
+              <path pathLength="1" class="feeder__live" d="M540 110 V206"/>
+              <rect class="feeder__cb" x="528" y="150" width="24" height="24"/>
+              <path class="feeder__term" d="M530 206 h20 l-10 14 z"/>
+              <text class="feeder__name" x="540" y="250" text-anchor="middle">Open-source tools</text>
+              <text class="feeder__sub" x="540" y="274" text-anchor="middle">ltds-check and more</text>
+              <rect class="feeder__hit" x="452" y="112" width="176" height="180" rx="10"/>
+            </a>
+            <a class="feeder" href="#experience" data-target="experience">
+              <title>Experience</title>
+              <path class="feeder__line" d="M740 110 V150 M740 174 V206"/>
+              <path pathLength="1" class="feeder__live" d="M740 110 V206"/>
+              <rect class="feeder__cb" x="728" y="150" width="24" height="24"/>
+              <path class="feeder__term" d="M730 206 h20 l-10 14 z"/>
+              <text class="feeder__name" x="740" y="250" text-anchor="middle">Experience</text>
+              <text class="feeder__sub" x="740" y="274" text-anchor="middle">Roles and education</text>
+              <rect class="feeder__hit" x="652" y="112" width="176" height="180" rx="10"/>
+            </a>
+            <a class="feeder" href="#contact" data-target="contact">
+              <title>Get in touch</title>
+              <path class="feeder__line" d="M940 110 V150 M940 174 V206"/>
+              <path pathLength="1" class="feeder__live" d="M940 110 V206"/>
+              <rect class="feeder__cb" x="928" y="150" width="24" height="24"/>
+              <path class="feeder__term" d="M930 206 h20 l-10 14 z"/>
+              <text class="feeder__name" x="940" y="250" text-anchor="middle">Get in touch</text>
+              <text class="feeder__sub" x="940" y="274" text-anchor="middle">Send me a message</text>
+              <rect class="feeder__hit" x="852" y="112" width="176" height="180" rx="10"/>
+            </a>
+          </svg>
+          <figcaption id="sld-caption" class="sld__caption">Close a breaker to go to that section.</figcaption>
+        </figure>
+
+        <nav class="feeder-list" aria-label="Sections">
+          <ul>
+            <li><a href="#work"><span class="feeder-list__cb" aria-hidden="true"></span><strong>What I design</strong><span>Substations and cables</span></a></li>
+            <li><a href="#tools"><span class="feeder-list__cb" aria-hidden="true"></span><strong>Open-source tools</strong><span>ltds-check and more</span></a></li>
+            <li><a href="#experience"><span class="feeder-list__cb" aria-hidden="true"></span><strong>Experience</strong><span>Roles and education</span></a></li>
+            <li><a href="#contact"><span class="feeder-list__cb" aria-hidden="true"></span><strong>Get in touch</strong><span>Send me a message</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ===================================================== WHAT I DESIGN -->
+    <section id="work" class="section" aria-labelledby="work-title" tabindex="-1">
+      <header class="section__head">
+        <h2 id="work-title">What I design</h2>
+        <p>At H&amp;MV Engineering I deliver substation and cable design for battery storage and renewable grid connections. Pick a part of the compound to see what goes into it.</p>
+      </header>
+
+      <div class="explorer">
+        <figure class="explorer__drawing">
+          <svg viewBox="0 0 640 380" role="img" aria-labelledby="compound-title">
+            <title id="compound-title">Elevation of a battery storage grid connection: battery containers, transformer, switchgear, an underground cable and a lightning mast</title>
+            <!-- ground, fence -->
+            <path class="ex-ground" d="M0 292 H640"/>
+            <path class="ex-fence" d="M8 292 V250 M8 256 H632 M632 292 V250 M120 292 V256 M240 292 V256 M360 292 V256 M480 292 V256"/>
+
+            <!-- studies: BESS containers + inverter, with a waveform -->
+            <g class="part" data-part="studies">
+              <rect x="22" y="222" width="132" height="70" rx="2"/>
+              <path d="M40 232 V282 M58 232 V282 M76 232 V282 M94 232 V282 M112 232 V282 M130 232 V282"/>
+              <rect x="164" y="244" width="40" height="48" rx="2"/>
+              <path d="M172 258 h24 M172 268 h24"/>
+              <path class="part__wave" d="M24 188 q 16 -26 32 0 t 32 0 t 32 0 t 32 0 t 32 0 t 32 0"/>
+              <rect class="part__hit" x="14" y="160" width="200" height="140"/>
+            </g>
+
+            <!-- substation: transformer + switchgear building -->
+            <g class="part" data-part="substation">
+              <rect x="236" y="212" width="78" height="80" rx="3"/>
+              <path d="M318 222 h10 v60 h-10 M332 222 h10 v60 h-10"/>
+              <rect x="244" y="190" width="62" height="14" rx="7"/>
+              <path d="M252 212 V178 M275 212 V172 M298 212 V178"/>
+              <path d="M247 186 h10 M247 194 h10 M270 180 h10 M270 188 h10 M293 186 h10 M293 194 h10"/>
+              <path d="M368 292 V214 L410 196 L452 214 V292 Z"/>
+              <rect x="400" y="252" width="20" height="40"/>
+              <rect class="part__hit" x="230" y="160" width="230" height="140"/>
+            </g>
+
+            <!-- cable: from switchgear underground, with a trefoil cross-section -->
+            <g class="part" data-part="cable">
+              <path d="M452 276 H476 V330 H600"/>
+              <circle cx="584" cy="344" r="26" class="part__soft"/>
+              <circle cx="584" cy="336" r="7"/>
+              <circle cx="577" cy="349" r="7"/>
+              <circle cx="591" cy="349" r="7"/>
+              <rect class="part__hit" x="448" y="296" width="190" height="80"/>
+            </g>
+
+            <!-- lightning: mast, rolling-sphere arc, lighting column with beam -->
+            <g class="part" data-part="lightning">
+              <path d="M520 292 V72 M516 72 h8 M520 72 V58"/>
+              <path class="part__dash" d="M520 58 A 230 230 0 0 1 360 290"/>
+              <path d="M604 292 V150 h-18"/>
+              <path class="part__beam" d="M586 152 L556 250 L620 250 Z"/>
+              <path class="part__bolt" d="M548 70 l-12 22 h12 l-10 22"/>
+              <rect class="part__hit" x="500" y="40" width="136" height="252"/>
+            </g>
+          </svg>
+          <figcaption class="explorer__hint">Select a part of the drawing, or use the list.</figcaption>
+        </figure>
+
+        <div class="explorer__panel">
+          <div class="tabs" role="tablist" aria-label="Areas of design work">
+            <button role="tab" id="tab-substation" aria-controls="panel-substation" aria-selected="true" data-part="substation">Substation design</button>
+            <button role="tab" id="tab-cable" aria-controls="panel-cable" aria-selected="false" tabindex="-1" data-part="cable">Cable engineering</button>
+            <button role="tab" id="tab-studies" aria-controls="panel-studies" aria-selected="false" tabindex="-1" data-part="studies">Power system studies</button>
+            <button role="tab" id="tab-lightning" aria-controls="panel-lightning" aria-selected="false" tabindex="-1" data-part="lightning">Lightning and lighting</button>
+          </div>
+
+          <div class="tabpanel" role="tabpanel" id="panel-substation" aria-labelledby="tab-substation">
+            <h3>Substation design</h3>
+            <p>Single-line diagrams, interlocking and bay function diagrams, earthing layouts and SCADA architecture. I review protection and control schematics, including busbar protection and transformer control, and size CTs and VTs.</p>
+            <ul class="chips" aria-label="Tools"><li>AutoCAD</li><li>Autodesk Construction Cloud</li></ul>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-cable" aria-labelledby="tab-cable" hidden>
+            <h3>Cable engineering</h3>
+            <p>Current ratings and route checks, sheath voltage and bonding design, and cable forces and pulling reports. On one 400&nbsp;kV system I moved the bonding from single-point to cross bonding to bring sheath voltages back under the 150&nbsp;V limit.</p>
+            <ul class="chips" aria-label="Tools"><li>CYMCAP</li><li>Cabelizer</li></ul>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-studies" aria-labelledby="tab-studies" hidden>
+            <h3>Power system studies</h3>
+            <p>I manage the study work with specialist subcontractors and manufacturers: checking inputs, reviewing results for compliance, and resolving problems such as a battery inverter model that didn't meet requirements.</p>
+            <ul class="chips" aria-label="Tools"><li>DIgSILENT PowerFactory</li><li>ETAP</li><li>IPSA</li><li>PSCAD</li></ul>
+          </div>
+          <div class="tabpanel" role="tabpanel" id="panel-lightning" aria-labelledby="tab-lightning" hidden>
+            <h3>Lightning and lighting</h3>
+            <p>Lightning risk assessments, lighting design and CCTV layouts for battery and AIS compounds, plus the bills of materials and quantities that go with each design.</p>
+            <ul class="chips" aria-label="Tools"><li>StrikeRisk</li><li>DIALux</li></ul>
+          </div>
+
+          <div class="range" role="img" aria-label="Voltage range I design for: 33 kV to 400 kV">
+            <p class="range__title">Voltage range</p>
+            <div class="range__scale" aria-hidden="true">
+              <span class="range__band"></span>
+              <span class="range__tick" style="--pos:0%">11</span>
+              <span class="range__tick is-on" style="--pos:31%">33</span>
+              <span class="range__tick" style="--pos:50%">66</span>
+              <span class="range__tick is-on" style="--pos:69%">132</span>
+              <span class="range__tick is-on" style="--pos:90%">275</span>
+              <span class="range__tick is-on" style="--pos:100%">400 kV</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================== TOOLS -->
+    <section id="tools" class="section" aria-labelledby="tools-title" tabindex="-1">
+      <header class="section__head">
+        <h2 id="tools-title">Open-source tools</h2>
+        <p>Before engineering, I wrote software at Accenture. I still do: these are free tools I build in my own time, with all the code on GitHub.</p>
+      </header>
+
+      <article class="feature">
+        <div class="feature__text">
+          <p class="repo-meta" data-repo="ltds-check" aria-live="polite"><span class="repo-meta__lang repo-meta__lang--python">Python</span></p>
+          <h3>ltds-check</h3>
+          <p>DNOs now publish their Long Term Development Statement network models in CIM. ltds-check reads a DNO's download and tells you what's in it and what's wrong with it, so you can trust the data before you build studies on it.</p>
+          <ul class="ticks">
+            <li>Switchgear fault duty by substation</li>
+            <li>Demand headroom against firm capacity</li>
+            <li>Fault levels by voltage</li>
+            <li>Data problems, such as placeholder ratings</li>
+          </ul>
+          <a class="btn btn--ink" href="https://github.com/aranganrishikesh/ltds-check" target="_blank" rel="noopener">See ltds-check on GitHub</a>
+        </div>
+
+        <figure class="terminal">
+          <div class="terminal__bar">
+            <span class="terminal__title">ltds-check</span>
+            <button class="terminal__run" type="button" id="run-demo">Run again</button>
+          </div>
+          <pre class="terminal__screen" aria-live="off"><code id="terminal-out"><span class="t-prompt">$</span> ltds-check ltds-cim-west-midlands.zip
+WMIDS · existing · 2026-10-15  (equipment, shortCircuit, ...)
+  4,528 nodes, 746 line sections, 536 transformers, 2,139 breakers
+  <span class="t-flag">[Check]</span> CAP-001  Demand groups loaded above firm capacity (2)</code></pre>
+          <figcaption>Example run on NGED's published West Midlands LTDS data</figcaption>
+        </figure>
+      </article>
+
+      <ul class="cards">
+        <li class="card">
+          <p class="repo-meta" data-repo="plainproof"><span class="repo-meta__lang repo-meta__lang--js">JavaScript</span></p>
+          <h3><a href="https://github.com/aranganrishikesh/plainproof" target="_blank" rel="noopener">Plainproof</a></h3>
+          <p>A grammar and style checker for Windows that works offline. Its own rules and language model run on your PC, so your writing never leaves it.</p>
+        </li>
+        <li class="card">
+          <p class="repo-meta" data-repo="FlowCapture"><span class="repo-meta__lang repo-meta__lang--ts">TypeScript</span></p>
+          <h3><a href="https://github.com/aranganrishikesh/FlowCapture" target="_blank" rel="noopener">FlowCapture</a></h3>
+          <p>Record a browser task once and get a step-by-step guide with screenshots. Blur anything sensitive and export to PDF, HTML or Markdown.</p>
+        </li>
+        <li class="card">
+          <p class="repo-meta" data-repo="art-download-manager"><span class="repo-meta__lang repo-meta__lang--go">Go</span></p>
+          <h3><a href="https://github.com/aranganrishikesh/art-download-manager" target="_blank" rel="noopener">ADM</a></h3>
+          <p>A fast, resumable download manager for Windows, with a browser extension for web video and built-in BitTorrent. One small .exe.</p>
+        </li>
+      </ul>
+    </section>
+
+    <!-- ===================================================== EXPERIENCE -->
+    <section id="experience" class="section" aria-labelledby="experience-title" tabindex="-1">
+      <header class="section__head">
+        <h2 id="experience-title">Experience</h2>
+        <p>From electrical engineering in Chennai, through software at Accenture, to grid connections in Manchester.</p>
+      </header>
+
+      <div class="experience">
+        <ol class="route">
+          <li class="joint is-now">
+            <p class="joint__when"><time datetime="2026-04">Apr 2026</time> to now</p>
+            <h3>Electrical Design Engineer</h3>
+            <p class="joint__where">H&amp;MV Engineering, Manchester</p>
+          </li>
+          <li class="joint">
+            <p class="joint__when"><time datetime="2024-10">Oct 2024</time> to <time datetime="2026-04">Apr 2026</time></p>
+            <h3>Graduate Electrical Engineer</h3>
+            <p class="joint__where">H&amp;MV Engineering, Manchester</p>
+            <p class="joint__note">Completed the H&amp;MV graduate programme, delivering substation and cable design packages for 33 kV to 400 kV projects.</p>
+          </li>
+          <li class="joint">
+            <p class="joint__when"><time datetime="2024-04">Apr</time> to <time datetime="2024-09">Sep 2024</time></p>
+            <h3>Graduate Electrical Engineer, part-time</h3>
+            <p class="joint__where">H&amp;MV Engineering, alongside my MSc</p>
+          </li>
+          <li class="joint">
+            <p class="joint__when"><time datetime="2023">2023</time> to <time datetime="2024">2024</time></p>
+            <h3>MSc Electrical Power Systems Engineering</h3>
+            <p class="joint__where">The University of Manchester</p>
+          </li>
+          <li class="joint">
+            <p class="joint__when"><time datetime="2022-09">Sep 2022</time> to <time datetime="2023-07">Jul 2023</time></p>
+            <h3>Associate Software Engineer</h3>
+            <p class="joint__where">Accenture, Chennai</p>
+            <p class="joint__note">Salesforce automation and Lightning Web Components.</p>
+          </li>
+          <li class="joint">
+            <p class="joint__when"><time datetime="2018">2018</time> to <time datetime="2022">2022</time></p>
+            <h3>BE Electrical and Electronics Engineering</h3>
+            <p class="joint__where">St. Joseph's College of Engineering, Chennai</p>
+          </li>
+        </ol>
+
+        <aside class="kit" aria-labelledby="kit-title">
+          <h3 id="kit-title">Software I use</h3>
+          <dl class="kit__groups">
+            <div><dt>Power system studies</dt><dd><ul class="chips"><li>PowerFactory</li><li>ETAP</li><li>IPSA</li><li>PSCAD</li></ul></dd></div>
+            <div><dt>Cables</dt><dd><ul class="chips"><li>CYMCAP</li><li>Cabelizer</li></ul></dd></div>
+            <div><dt>Design</dt><dd><ul class="chips"><li>AutoCAD</li><li>DIALux</li><li>StrikeRisk</li></ul></dd></div>
+            <div><dt>Code</dt><dd><ul class="chips"><li>Python</li><li>Go</li><li>TypeScript</li><li>MATLAB</li><li>LabVIEW</li></ul></dd></div>
+          </dl>
+          <h3 class="kit__sub">Memberships and awards</h3>
+          <ul class="kit__list">
+            <li>Member, Institution of Engineering and Technology (MIET)</li>
+            <li>Member, IEEE (MIEEE)</li>
+            <li>IEEE Computer Society Richard E. Merwin Scholarship</li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ===================================================== CONTACT -->
+    <section id="contact" class="section section--contact" aria-labelledby="contact-title" tabindex="-1">
+      <header class="section__head">
+        <h2 id="contact-title">Get in touch</h2>
+        <p>Questions about a grid connection, cable design, LTDS data or one of my tools? Send a message and I'll reply by email.</p>
+        <p class="contact__elsewhere">Or find me on <a href="https://www.linkedin.com/in/aranganrishikesh" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/aranganrishikesh" target="_blank" rel="noopener">GitHub</a>.</p>
+      </header>
+
+      <form class="form" id="contact-form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+        <input type="hidden" name="access_key" value="d939eee1-317f-4d84-be1d-c488dc0317b3">
+        <input type="hidden" name="subject" value="New message from your portfolio site">
+        <input type="hidden" name="from_name" value="Portfolio contact form">
+        <input type="checkbox" name="botcheck" class="form__trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+        <div class="form__row">
+          <div class="field">
+            <label for="f-name">Your name</label>
+            <input id="f-name" name="name" type="text" autocomplete="name" required maxlength="100">
+            <p class="field__error" id="f-name-error" hidden>Enter your name.</p>
+          </div>
+          <div class="field">
+            <label for="f-email">Your email</label>
+            <input id="f-email" name="email" type="email" autocomplete="email" required maxlength="200">
+            <p class="field__error" id="f-email-error" hidden>Enter an email address I can reply to, like name@example.com.</p>
+          </div>
+        </div>
+        <div class="field">
+          <label for="f-message">Message</label>
+          <textarea id="f-message" name="message" rows="6" required maxlength="5000"></textarea>
+          <p class="field__error" id="f-message-error" hidden>Write a message before sending.</p>
+        </div>
+
+        <div class="form__actions">
+          <button class="btn btn--ink btn--send" type="submit">
+            <span class="btn__cb" aria-hidden="true"></span>
+            <span class="btn__label">Send message</span>
+          </button>
+          <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <!-- ===================================================== FOOTER: DRAWING TITLE BLOCK -->
+  <footer class="titleblock" aria-label="About this site">
+    <dl>
+      <div><dt>Drawn by</dt><dd>Arangan Rishikesh Thiruppathi</dd></div>
+      <div><dt>Location</dt><dd>Manchester, United Kingdom</dd></div>
+      <div><dt>Revision</dt><dd>B, Dec 2026</dd></div>
+      <div><dt>Scale</dt><dd>Not to scale</dd></div>
+    </dl>
+    <p>Hand-written HTML, CSS and JavaScript, hosted on GitHub Pages. Press <kbd><span data-mod>Ctrl</span> K</kbd> to jump anywhere.</p>
+  </footer>
+
+  <!-- ===================================================== COMMAND PALETTE -->
+  <dialog class="palette" id="palette" aria-label="Jump to">
+    <form method="dialog" class="palette__box">
+      <div class="palette__search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input id="palette-input" type="text" placeholder="Type a section or action" autocomplete="off" spellcheck="false"
+               role="combobox" aria-expanded="true" aria-controls="palette-list" aria-autocomplete="list">
+        <kbd>Esc</kbd>
+      </div>
+      <ul class="palette__list" id="palette-list" role="listbox" aria-label="Results"></ul>
+      <p class="palette__empty" id="palette-empty" hidden>Nothing matches. Try "tools" or "contact".</p>
+    </form>
+  </dialog>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
