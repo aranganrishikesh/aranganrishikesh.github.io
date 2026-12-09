@@ -17,8 +17,31 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="theme-color" content="#18211F">
   <meta name="color-scheme" content="light dark">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Arangan Rishikesh Thiruppathi",
+    "alternateName": "Arangan Rishikesh",
+    "jobTitle": "Electrical Design Engineer",
+    "worksFor": { "@type": "Organization", "name": "H&MV Engineering" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Manchester", "addressCountry": "GB" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "The University of Manchester" },
+      { "@type": "CollegeOrUniversity", "name": "St. Joseph's College of Engineering, Chennai" }
+    ],
+    "knowsAbout": ["Substation design", "HV cable design", "Power system studies", "Battery energy storage", "CIM network models"],
+    "url": "https://aranganrishikesh.github.io/",
+    "sameAs": [
+      "https://www.linkedin.com/in/aranganrishikesh",
+      "https://github.com/aranganrishikesh"
+    ]
+  }
+  </script>
 
   <!-- Set the theme before anything paints, so there is no flash -->
   <script>
@@ -32,11 +55,9 @@
     })();
   </script>
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hubot+Sans:wdth,wght@75..125,200..900&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,200..900&display=swap">
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap">
+  <!-- Fonts are self-hosted (assets/fonts), so visitors' browsers don't contact Google -->
+  <link rel="preload" href="assets/fonts/BigShoulders-Bold.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/InstrumentSans-Regular.woff" as="font" type="font/woff" crossorigin>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -91,7 +112,8 @@
           </div>
         </div>
 
-        <img class="hero__photo" src="assets/photo.jpg" alt="Arangan Rishikesh Thiruppathi" width="104" height="104" onerror="this.remove()">
+        <!-- To add a photo: save a square image as assets/photo.jpg and uncomment this line.
+        <img class="hero__photo" src="assets/photo.jpg" alt="Arangan Rishikesh Thiruppathi" width="104" height="104"> -->
 
         <h1 class="hero__name" id="hero-title" aria-label="Arangan Rishikesh Thiruppathi">
           <span class="hero__line" data-split>Arangan Rishikesh</span>
@@ -109,83 +131,96 @@
           </div>
         </div>
 
-        <!-- Single-line diagram: each feeder is a section of the site -->
+        <!-- Single-line diagram: each outgoing feeder is a section of the site -->
         <figure class="sld" aria-labelledby="sld-caption">
-          <svg class="sld__drawing" viewBox="0 0 1200 300" role="group" aria-labelledby="sld-caption">
-            <defs>
-              <linearGradient id="bus-glow" x1="0" x2="1">
-                <stop offset="0" stop-color="#F2A900" stop-opacity="0"/>
-                <stop offset=".5" stop-color="#FFD25A" stop-opacity=".9"/>
-                <stop offset="1" stop-color="#F2A900" stop-opacity="0"/>
-              </linearGradient>
-            </defs>
-
-            <g class="sld__dead">
-              <path d="M20 48 H150"/>
-              <circle cx="172" cy="48" r="22"/>
-              <circle cx="204" cy="48" r="22"/>
-              <path d="M226 48 H262 V110"/>
-              <path class="sld__bus" d="M262 110 H1170"/>
-              <path class="sld__spare" d="M1110 110 V150 M1098 150 h24 v24 h-24 z M1110 174 V206"/>
+          <svg class="sld__drawing" viewBox="0 0 1200 350" role="group" aria-labelledby="sld-caption">
+            <!-- de-energised layer: everything drawn in panel grey -->
+            <g class="sld__dead" aria-hidden="true">
+              <path d="M24 64 H104 M126 64 H188 M268 64 H312 M334 64 H372 V150"/>
+              <rect class="sld__cb" x="104" y="53" width="22" height="22"/>
+              <rect class="sld__cb" x="312" y="53" width="22" height="22"/>
+              <circle class="sld__wdg sld__wdg--hv" cx="212" cy="64" r="24"/>
+              <circle class="sld__wdg sld__wdg--lv" cx="244" cy="64" r="24"/>
+              <path class="sld__earth" d="M244 88 V110 M232 110 H256 M236 116 H252 M240 122 H248"/>
+              <path class="sld__bus" d="M340 150 H1170"/>
+              <path class="sld__spare" d="M1120 150 V182 M1109 182 h22 v22 h-22 z M1120 204 V232"/>
             </g>
 
+            <!-- energising sequence: 400 kV in, transformer, 33 kV incomer, busbar -->
             <g class="sld__live" aria-hidden="true">
-              <path pathLength="1" class="live live--in" d="M20 48 H150"/>
-              <path pathLength="1" class="live live--tx" d="M226 48 H262 V110"/>
-              <path pathLength="1" class="live live--bus sld__bus" d="M262 110 H1170"/>
-              <!-- power flow: moving dashes once energised -->
-              <path class="flow" d="M20 48 H150"/>
-              <path class="flow" d="M226 48 H262 V110"/>
-              <path class="flow flow--bus" d="M262 110 H1170"/>
-              <rect class="sweep" x="262" y="104" width="160" height="12" fill="url(#bus-glow)"/>
+              <path pathLength="1" class="live live--hv live--hv1" d="M24 64 H104"/>
+              <rect class="cb-on cb-on--hv" x="104" y="53" width="22" height="22"/>
+              <path pathLength="1" class="live live--hv live--hv2" d="M126 64 H188"/>
+              <circle class="wdg-on wdg-on--hv" cx="212" cy="64" r="24"/>
+              <circle class="wdg-on wdg-on--lv" cx="244" cy="64" r="24"/>
+              <path pathLength="1" class="live live--lv1" d="M268 64 H312"/>
+              <rect class="cb-on cb-on--lv" x="312" y="53" width="22" height="22"/>
+              <path pathLength="1" class="live live--lv2" d="M334 64 H372 V150"/>
+              <path pathLength="1" class="live live--bus" d="M340 150 H1170"/>
             </g>
 
             <g class="sld__labels" aria-hidden="true">
-              <text x="20" y="30">400 kV grid</text>
-              <text x="150" y="92">400/33 kV</text>
-              <text x="1170" y="96" text-anchor="end">33 kV busbar</text>
-              <text class="sld__spare-label" x="1110" y="232" text-anchor="middle">Spare bay</text>
+              <text x="24" y="44">400 kV supply</text>
+              <text x="228" y="26" text-anchor="middle">SGT1, 400/33 kV</text>
+              <text x="1170" y="132" text-anchor="end">33 kV busbar</text>
+              <text class="sld__spare-label" x="1120" y="252" text-anchor="middle">Spare bay</text>
             </g>
 
             <a class="feeder" href="#work" data-target="work">
               <title>What I design</title>
-              <path class="feeder__line" d="M340 110 V150 M340 174 V206"/>
-              <path pathLength="1" class="feeder__live" d="M340 110 V206"/>
-              <rect class="feeder__cb" x="328" y="150" width="24" height="24"/>
-              <path class="feeder__term" d="M330 206 h20 l-10 14 z"/>
-              <text class="feeder__name" x="340" y="250" text-anchor="middle">What I design</text>
-              <text class="feeder__sub" x="340" y="274" text-anchor="middle">Substations and cables</text>
-              <rect class="feeder__hit" x="252" y="112" width="176" height="180" rx="10"/>
+              <circle class="feeder__tee" cx="450" cy="150" r="4.5"/>
+              <path class="feeder__stub" d="M450 150 V182"/>
+              <path class="feeder__line" d="M450 204 V262"/>
+              <path pathLength="1" class="feeder__live" d="M450 204 V262"/>
+              <rect class="feeder__cb" x="439" y="182" width="22" height="22"/>
+              <circle class="feeder__ct" cx="450" cy="231" r="7"/>
+              <rect class="plate" x="365" y="262" width="170" height="72" rx="4"/>
+              <path class="plate__screws" d="M373 270h.1M527 270h.1M373 326h.1M527 326h.1"/>
+              <text class="plate__name" x="450" y="296" text-anchor="middle">What I design</text>
+              <text class="plate__sub" x="450" y="318" text-anchor="middle">Substations and cables</text>
+              <rect class="feeder__hit" x="360" y="140" width="180" height="204" rx="8"/>
             </a>
             <a class="feeder" href="#tools" data-target="tools">
               <title>Open-source tools</title>
-              <path class="feeder__line" d="M540 110 V150 M540 174 V206"/>
-              <path pathLength="1" class="feeder__live" d="M540 110 V206"/>
-              <rect class="feeder__cb" x="528" y="150" width="24" height="24"/>
-              <path class="feeder__term" d="M530 206 h20 l-10 14 z"/>
-              <text class="feeder__name" x="540" y="250" text-anchor="middle">Open-source tools</text>
-              <text class="feeder__sub" x="540" y="274" text-anchor="middle">ltds-check and more</text>
-              <rect class="feeder__hit" x="452" y="112" width="176" height="180" rx="10"/>
+              <circle class="feeder__tee" cx="630" cy="150" r="4.5"/>
+              <path class="feeder__stub" d="M630 150 V182"/>
+              <path class="feeder__line" d="M630 204 V262"/>
+              <path pathLength="1" class="feeder__live" d="M630 204 V262"/>
+              <rect class="feeder__cb" x="619" y="182" width="22" height="22"/>
+              <circle class="feeder__ct" cx="630" cy="231" r="7"/>
+              <rect class="plate" x="545" y="262" width="170" height="72" rx="4"/>
+              <path class="plate__screws" d="M553 270h.1M707 270h.1M553 326h.1M707 326h.1"/>
+              <text class="plate__name" x="630" y="296" text-anchor="middle">Open-source tools</text>
+              <text class="plate__sub" x="630" y="318" text-anchor="middle"><tspan class="plate__code">ltds-check</tspan> and more</text>
+              <rect class="feeder__hit" x="540" y="140" width="180" height="204" rx="8"/>
             </a>
             <a class="feeder" href="#experience" data-target="experience">
               <title>Experience</title>
-              <path class="feeder__line" d="M740 110 V150 M740 174 V206"/>
-              <path pathLength="1" class="feeder__live" d="M740 110 V206"/>
-              <rect class="feeder__cb" x="728" y="150" width="24" height="24"/>
-              <path class="feeder__term" d="M730 206 h20 l-10 14 z"/>
-              <text class="feeder__name" x="740" y="250" text-anchor="middle">Experience</text>
-              <text class="feeder__sub" x="740" y="274" text-anchor="middle">Roles and education</text>
-              <rect class="feeder__hit" x="652" y="112" width="176" height="180" rx="10"/>
+              <circle class="feeder__tee" cx="810" cy="150" r="4.5"/>
+              <path class="feeder__stub" d="M810 150 V182"/>
+              <path class="feeder__line" d="M810 204 V262"/>
+              <path pathLength="1" class="feeder__live" d="M810 204 V262"/>
+              <rect class="feeder__cb" x="799" y="182" width="22" height="22"/>
+              <circle class="feeder__ct" cx="810" cy="231" r="7"/>
+              <rect class="plate" x="725" y="262" width="170" height="72" rx="4"/>
+              <path class="plate__screws" d="M733 270h.1M887 270h.1M733 326h.1M887 326h.1"/>
+              <text class="plate__name" x="810" y="296" text-anchor="middle">Experience</text>
+              <text class="plate__sub" x="810" y="318" text-anchor="middle">Roles and education</text>
+              <rect class="feeder__hit" x="720" y="140" width="180" height="204" rx="8"/>
             </a>
             <a class="feeder" href="#contact" data-target="contact">
               <title>Get in touch</title>
-              <path class="feeder__line" d="M940 110 V150 M940 174 V206"/>
-              <path pathLength="1" class="feeder__live" d="M940 110 V206"/>
-              <rect class="feeder__cb" x="928" y="150" width="24" height="24"/>
-              <path class="feeder__term" d="M930 206 h20 l-10 14 z"/>
-              <text class="feeder__name" x="940" y="250" text-anchor="middle">Get in touch</text>
-              <text class="feeder__sub" x="940" y="274" text-anchor="middle">Send me a message</text>
-              <rect class="feeder__hit" x="852" y="112" width="176" height="180" rx="10"/>
+              <circle class="feeder__tee" cx="990" cy="150" r="4.5"/>
+              <path class="feeder__stub" d="M990 150 V182"/>
+              <path class="feeder__line" d="M990 204 V262"/>
+              <path pathLength="1" class="feeder__live" d="M990 204 V262"/>
+              <rect class="feeder__cb" x="979" y="182" width="22" height="22"/>
+              <circle class="feeder__ct" cx="990" cy="231" r="7"/>
+              <rect class="plate" x="905" y="262" width="170" height="72" rx="4"/>
+              <path class="plate__screws" d="M913 270h.1M1067 270h.1M913 326h.1M1067 326h.1"/>
+              <text class="plate__name" x="990" y="296" text-anchor="middle">Get in touch</text>
+              <text class="plate__sub" x="990" y="318" text-anchor="middle">Send me a message</text>
+              <rect class="feeder__hit" x="900" y="140" width="180" height="204" rx="8"/>
             </a>
           </svg>
           <figcaption id="sld-caption" class="sld__caption">Close a breaker to go to that section.</figcaption>
@@ -194,7 +229,7 @@
         <nav class="feeder-list" aria-label="Sections">
           <ul>
             <li><a href="#work"><span class="feeder-list__cb" aria-hidden="true"></span><strong>What I design</strong><span>Substations and cables</span></a></li>
-            <li><a href="#tools"><span class="feeder-list__cb" aria-hidden="true"></span><strong>Open-source tools</strong><span>ltds-check and more</span></a></li>
+            <li><a href="#tools"><span class="feeder-list__cb" aria-hidden="true"></span><strong>Open-source tools</strong><span><code>ltds-check</code> and more</span></a></li>
             <li><a href="#experience"><span class="feeder-list__cb" aria-hidden="true"></span><strong>Experience</strong><span>Roles and education</span></a></li>
             <li><a href="#contact"><span class="feeder-list__cb" aria-hidden="true"></span><strong>Get in touch</strong><span>Send me a message</span></a></li>
           </ul>
@@ -211,55 +246,95 @@
 
       <div class="explorer">
         <figure class="explorer__drawing">
-          <svg viewBox="0 0 640 380" role="img" aria-labelledby="compound-title">
-            <title id="compound-title">Elevation of a battery storage grid connection: battery containers, transformer, switchgear, an underground cable and a lightning mast</title>
-            <!-- ground, fence -->
-            <path class="ex-ground" d="M0 292 H640"/>
-            <path class="ex-fence" d="M8 292 V250 M8 256 H632 M632 292 V250 M120 292 V256 M240 292 V256 M360 292 V256 M480 292 V256"/>
+          <svg viewBox="0 0 640 344" role="img" aria-labelledby="compound-title">
+            <title id="compound-title">Elevation of a battery storage grid connection: battery containers and inverter, transformer, switchroom, an underground cable in trefoil, a lightning mast and a lighting column</title>
+            <defs>
+              <pattern id="hatch" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+                <path class="ex-hatch" d="M0 0 V7"/>
+              </pattern>
+            </defs>
 
-            <!-- studies: BESS containers + inverter, with a waveform -->
+            <!-- ground and fence -->
+            <rect class="ex-earth" x="0" y="250" width="640" height="12" fill="url(#hatch)"/>
+            <path class="ex-fence" d="M8 250 V214 M8 220 H632 M632 250 V214 M112 250 V214 M216 250 V214 M424 250 V214 M528 250 V214"/>
+
+            <!-- studies: battery containers, inverter and a harmonic study trace -->
             <g class="part" data-part="studies">
-              <rect x="22" y="222" width="132" height="70" rx="2"/>
-              <path d="M40 232 V282 M58 232 V282 M76 232 V282 M94 232 V282 M112 232 V282 M130 232 V282"/>
-              <rect x="164" y="244" width="40" height="48" rx="2"/>
-              <path d="M172 258 h24 M172 268 h24"/>
-              <path class="part__wave" d="M24 188 q 16 -26 32 0 t 32 0 t 32 0 t 32 0 t 32 0 t 32 0"/>
-              <rect class="part__hit" x="14" y="160" width="200" height="140"/>
+              <rect class="part__fill" x="16" y="198" width="88" height="52" rx="1.5"/>
+              <rect class="part__fill" x="108" y="198" width="88" height="52" rx="1.5"/>
+              <path class="part__fine" d="M27 204 V244 M38 204 V244 M49 204 V244 M60 204 V244 M71 204 V244 M119 204 V244 M130 204 V244 M141 204 V244 M152 204 V244 M163 204 V244"/>
+              <path d="M82 204 h16 v40 h-16 z M90 204 V244 M174 204 h16 v40 h-16 z M182 204 V244"/>
+              <rect x="24" y="189" width="20" height="9" rx="1"/>
+              <rect x="116" y="189" width="20" height="9" rx="1"/>
+              <rect class="part__fill" x="204" y="214" width="30" height="36" rx="1.5"/>
+              <path class="part__fine" d="M209 222 h20 M209 227 h20 M209 232 h20 M209 237 h20"/>
+              <rect class="part__fill" x="20" y="96" width="196" height="76" rx="3"/>
+              <path class="part__fine" d="M32 140 H206 M32 104 V166"/>
+              <path class="part__trace" d="M32 140 q 11 -44 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0 t 22 0"/>
+              <path class="part__trace2" d="M32 140 q 5.5 -30 11 -6 t 11 6 t 11 6 t 11 -6 t 11 -6 t 11 6 t 11 6 t 11 -6 t 11 -6 t 11 6 t 11 6 t 11 -6 t 11 -6 t 11 6 t 11 6 t 11 -6"/>
+              <path class="part__leader" d="M196 172 L218 212"/>
+              <text class="part__note" x="208" y="110" text-anchor="end">Harmonic study</text>
+              <text class="part__label" x="16" y="282">Battery storage</text>
+              <text class="part__label" x="204" y="282">Inverter</text>
+              <rect class="part__hit" x="10" y="88" width="232" height="200"/>
             </g>
 
-            <!-- substation: transformer + switchgear building -->
+            <!-- substation: transformer and switchroom -->
             <g class="part" data-part="substation">
-              <rect x="236" y="212" width="78" height="80" rx="3"/>
-              <path d="M318 222 h10 v60 h-10 M332 222 h10 v60 h-10"/>
-              <rect x="244" y="190" width="62" height="14" rx="7"/>
-              <path d="M252 212 V178 M275 212 V172 M298 212 V178"/>
-              <path d="M247 186 h10 M247 194 h10 M270 180 h10 M270 188 h10 M293 186 h10 M293 194 h10"/>
-              <path d="M368 292 V214 L410 196 L452 214 V292 Z"/>
-              <rect x="400" y="252" width="20" height="40"/>
-              <rect class="part__hit" x="230" y="160" width="230" height="140"/>
+              <rect class="part__fill" x="262" y="200" width="60" height="50" rx="2"/>
+              <rect x="324" y="208" width="20" height="38"/>
+              <path class="part__fine" d="M328 208 V246 M332 208 V246 M336 208 V246 M340 208 V246"/>
+              <rect class="part__fill" x="306" y="172" width="44" height="12" rx="6"/>
+              <path d="M340 184 V208 M306 178 H300 V200"/>
+              <path class="part__fill" d="M268 200 L270 160 H274 L276 200 Z M280 200 L282 160 H286 L288 200 Z M292 200 L294 160 H298 L300 200 Z"/>
+              <path class="part__fine" d="M267 168 h10 M267 177 h10 M267 186 h10 M279 168 h10 M279 177 h10 M279 186 h10 M291 168 h10 M291 177 h10 M291 186 h10"/>
+              <rect x="252" y="214" width="10" height="22"/>
+              <rect class="part__fill" x="370" y="184" width="82" height="66"/>
+              <path d="M364 184 L411 166 L458 184"/>
+              <rect x="382" y="214" width="18" height="36"/>
+              <rect x="420" y="200" width="22" height="16"/>
+              <path class="part__fine" d="M422 204 h18 M422 208 h18 M422 212 h18"/>
+              <text class="part__label" x="262" y="282">Transformer</text>
+              <text class="part__label" x="370" y="282">Switchroom</text>
+              <rect class="part__hit" x="246" y="150" width="216" height="138"/>
             </g>
 
-            <!-- cable: from switchgear underground, with a trefoil cross-section -->
+            <!-- cable: from the switchroom into a trench, with section A in trefoil -->
             <g class="part" data-part="cable">
-              <path d="M452 276 H476 V330 H600"/>
-              <circle cx="584" cy="344" r="26" class="part__soft"/>
-              <circle cx="584" cy="336" r="7"/>
-              <circle cx="577" cy="349" r="7"/>
-              <circle cx="591" cy="349" r="7"/>
-              <rect class="part__hit" x="448" y="296" width="190" height="80"/>
+              <rect class="part__trench" x="438" y="251" width="108" height="48"/>
+              <path class="part__cable" d="M446 236 V290 H540"/>
+              <path class="part__fine" d="M520 278 V302"/>
+              <text class="part__note" x="514" y="274">A</text>
+              <path class="part__leader" d="M524 290 H558"/>
+              <circle class="part__fill" cx="592" cy="290" r="34"/>
+              <circle cx="592" cy="281" r="9"/>
+              <circle cx="583" cy="296.6" r="9"/>
+              <circle cx="601" cy="296.6" r="9"/>
+              <circle class="part__core" cx="592" cy="281" r="3.5"/>
+              <circle class="part__core" cx="583" cy="296.6" r="3.5"/>
+              <circle class="part__core" cx="601" cy="296.6" r="3.5"/>
+              <text class="part__label" x="440" y="316">33 kV cable</text>
+              <text class="part__label" x="592" y="338" text-anchor="middle">Section A, trefoil</text>
+              <rect class="part__hit" x="430" y="236" width="206" height="108"/>
             </g>
 
-            <!-- lightning: mast, rolling-sphere arc, lighting column with beam -->
+            <!-- lightning: lattice mast with rolling-sphere boundary, and a lighting column -->
             <g class="part" data-part="lightning">
-              <path d="M520 292 V72 M516 72 h8 M520 72 V58"/>
-              <path class="part__dash" d="M520 58 A 230 230 0 0 1 360 290"/>
-              <path d="M604 292 V150 h-18"/>
-              <path class="part__beam" d="M586 152 L556 250 L620 250 Z"/>
-              <path class="part__bolt" d="M548 70 l-12 22 h12 l-10 22"/>
-              <rect class="part__hit" x="500" y="40" width="136" height="252"/>
+              <path d="M494 250 L503 62 M518 250 L509 62 M503 62 H509 M506 62 V30"/>
+              <path class="part__fine" d="M494.0 250.0 L516.9 226.5 L496.2 203.0 L514.6 179.5 L498.5 156.0 L512.4 132.5 L500.8 109.0 L510.1 85.5 L503.0 62.0"/>
+              <path class="part__leader" d="M506 36 A300 300 0 0 1 220 250"/>
+              <path d="M612 250 V146 H590 M582 143 h16 v6 h-16 z"/>
+              <path class="part__beam" d="M584 150 L556 249 L624 249 Z"/>
+              <path class="part__bolt" d="M546 30 l-12 20 h11 l-9 20"/>
+              <text class="part__label" x="516" y="44">Lightning mast</text>
+              <text class="part__label" x="632" y="134" text-anchor="end">Lighting</text>
+              <rect class="part__hit" x="486" y="20" width="150" height="230"/>
             </g>
           </svg>
-          <figcaption class="explorer__hint">Select a part of the drawing, or use the list.</figcaption>
+          <figcaption class="explorer__strip">
+            <span>Elevation, not to scale</span>
+            <span class="explorer__hint">Select a part of the drawing, or use the list.</span>
+          </figcaption>
         </figure>
 
         <div class="explorer__panel">
@@ -277,7 +352,7 @@
           </div>
           <div class="tabpanel" role="tabpanel" id="panel-cable" aria-labelledby="tab-cable" hidden>
             <h3>Cable engineering</h3>
-            <p>Current ratings and route checks, sheath voltage and bonding design, and cable forces and pulling reports. On one 400&nbsp;kV system I moved the bonding from single-point to cross bonding to bring sheath voltages back under the 150&nbsp;V limit.</p>
+            <p>Current ratings and route checks, sheath voltage and bonding design, and cable forces and pulling reports. On systems up to 400&nbsp;kV that includes choosing between single-point and cross bonding to keep sheath voltages within limits.</p>
             <ul class="chips" aria-label="Tools"><li>CYMCAP</li><li>Cabelizer</li></ul>
           </div>
           <div class="tabpanel" role="tabpanel" id="panel-studies" aria-labelledby="tab-studies" hidden>
@@ -311,21 +386,21 @@
     <section id="tools" class="section" aria-labelledby="tools-title" tabindex="-1">
       <header class="section__head">
         <h2 id="tools-title">Open-source tools</h2>
-        <p>Before engineering, I wrote software at Accenture. I still do: these are free tools I build in my own time, with all the code on GitHub.</p>
+        <p>I spent a year writing software at Accenture before moving into power engineering, and I still write it. These are free tools I build in my own time, with all the code on GitHub.</p>
       </header>
 
       <article class="feature">
         <div class="feature__text">
           <p class="repo-meta" data-repo="ltds-check" aria-live="polite"><span class="repo-meta__lang repo-meta__lang--python">Python</span></p>
-          <h3>ltds-check</h3>
-          <p>DNOs now publish their Long Term Development Statement network models in CIM. ltds-check reads a DNO's download and tells you what's in it and what's wrong with it, so you can trust the data before you build studies on it.</p>
+          <h3 class="code-name">ltds-check</h3>
+          <p>DNOs now publish their Long Term Development Statement network models in CIM. <code>ltds-check</code> reads a DNO's download and tells you what's in it and what's wrong with it, so you can trust the data before you build studies on it.</p>
           <ul class="ticks">
             <li>Switchgear fault duty by substation</li>
             <li>Demand headroom against firm capacity</li>
             <li>Fault levels by voltage</li>
             <li>Data problems, such as placeholder ratings</li>
           </ul>
-          <a class="btn btn--ink" href="https://github.com/aranganrishikesh/ltds-check" target="_blank" rel="noopener">See ltds-check on GitHub</a>
+          <a class="btn btn--ink" href="https://github.com/aranganrishikesh/ltds-check" target="_blank" rel="noopener">See the code on GitHub</a>
         </div>
 
         <figure class="terminal">
@@ -460,6 +535,7 @@ WMIDS · existing · 2026-10-15  (equipment, shortCircuit, ...)
           </button>
           <p class="form__status" id="form-status" role="status" aria-live="polite"></p>
         </div>
+        <p class="form__privacy">Your message is delivered to my inbox by <a href="https://web3forms.com/privacy" target="_blank" rel="noopener">Web3Forms</a>. I use your name and email only to reply to you.</p>
       </form>
     </section>
   </main>
@@ -469,7 +545,7 @@ WMIDS · existing · 2026-10-15  (equipment, shortCircuit, ...)
     <dl>
       <div><dt>Drawn by</dt><dd>Arangan Rishikesh Thiruppathi</dd></div>
       <div><dt>Location</dt><dd>Manchester, United Kingdom</dd></div>
-      <div><dt>Revision</dt><dd>B, Dec 2026</dd></div>
+      <div><dt>Revision</dt><dd>C, Dec 2026</dd></div>
       <div><dt>Scale</dt><dd>Not to scale</dd></div>
     </dl>
     <p>Hand-written HTML, CSS and JavaScript, hosted on GitHub Pages. Press <kbd><span data-mod>Ctrl</span> K</kbd> to jump anywhere.</p>

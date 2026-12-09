@@ -54,8 +54,8 @@
       line.append(word);
     });
   });
-  // hand the letters over to hover once the power-up has played
-  setTimeout(() => $$(".ch").forEach((c) => c.classList.add("is-done")), reduceMotion ? 0 : 2600);
+  // hand the letters over to hover once the lamp test has played
+  setTimeout(() => $$(".ch").forEach((c) => c.classList.add("is-done")), reduceMotion ? 0 : 2900);
 
   /* ================================================ single-line diagram */
   const sld = $(".sld");
@@ -65,7 +65,7 @@
     if (reduceMotion || !bus) markLive();
     else {
       bus.addEventListener("animationend", markLive, { once: true });
-      setTimeout(markLive, 2400);
+      setTimeout(markLive, 2700);
     }
   }
 
@@ -140,8 +140,13 @@
     const bar = $("#mix-bar");
     const legend = $("#mix-legend");
     if (!box || !mix || !mix.length) return;
-    const parts = mix.filter((m) => m.perc > 0.4 && FUELS[m.fuel]).sort((a, b) => b.perc - a.perc);
-    bar.innerHTML = "";
+    // only trust numbers from the API; every label and colour comes from FUELS
+    intensity = Number.isFinite(Number(intensity)) && intensity !== null ? Math.round(Number(intensity)) : null;
+    const parts = mix
+      .map((m) => ({ fuel: m.fuel, perc: Number(m.perc) }))
+      .filter((m) => FUELS[m.fuel] && Number.isFinite(m.perc) && m.perc > 0.4)
+      .sort((a, b) => b.perc - a.perc);
+    bar.replaceChildren();
     parts.forEach((p) => {
       const seg = document.createElement("span");
       seg.className = "mix__seg";
@@ -150,9 +155,21 @@
       bar.append(seg);
       requestAnimationFrame(() => requestAnimationFrame(() => (seg.style.width = p.perc + "%")));
     });
-    legend.innerHTML = parts.slice(0, 4).map((p) =>
-      `<span><i style="background:${FUELS[p.fuel].color}"></i>${FUELS[p.fuel].label} <b>${Math.round(p.perc)}%</b></span>`
-    ).join("") + (intensity ? `<span>${intensity} gCO₂/kWh</span>` : "");
+    legend.replaceChildren();
+    parts.slice(0, 4).forEach((p) => {
+      const item = document.createElement("span");
+      const swatch = document.createElement("i");
+      const value = document.createElement("b");
+      swatch.style.background = FUELS[p.fuel].color;
+      value.textContent = Math.round(p.perc) + "%";
+      item.append(swatch, FUELS[p.fuel].label + " ", value);
+      legend.append(item);
+    });
+    if (intensity !== null) {
+      const item = document.createElement("span");
+      item.textContent = `${intensity} gCO₂/kWh`;
+      legend.append(item);
+    }
     const summary = parts.map((p) => `${FUELS[p.fuel].label} ${Math.round(p.perc)}%`).join(", ");
     $(".mix", box).setAttribute("aria-label", `Current GB generation mix: ${summary}` + (intensity ? `. Carbon intensity ${intensity} grams per kilowatt hour.` : ""));
     box.hidden = false;
@@ -290,42 +307,52 @@
     const units = [["year", 31536000], ["month", 2592000], ["week", 604800], ["day", 86400], ["hour", 3600], ["minute", 60]];
     for (const [unit, s] of units) if (Math.abs(diff) >= s || unit === "minute") return rtf.format(Math.round(diff / s), unit);
   };
+  // assets/repos.json is refreshed daily by .github/workflows/repo-meta.yml, so most
+  // visits make no GitHub API calls at all. The live API is only a fallback.
+  const fromApi = async (repo) => {
+    const base = "https://api.github.com/repos/aranganrishikesh/" + repo;
+    const [meta, rel] = await Promise.allSettled([fetchJSON(base), fetchJSON(base + "/releases/latest")]);
+    if (meta.status !== "fulfilled") return null;
+    return {
+      stars: meta.value.stargazers_count,
+      pushed: meta.value.pushed_at,
+      version: rel.status === "fulfilled" ? rel.value.tag_name : null,
+    };
+  };
+  const repoFile = (async () => {
+    const cached = store.get("repos-file", 30 * 60 * 1000);
+    if (cached) return cached;
+    try {
+      const data = await fetchJSON("assets/repos.json");
+      store.set("repos-file", data);
+      return data;
+    } catch (e) { return null; }
+  })();
+  const metaSpan = (text, cls) => {
+    const span = document.createElement("span");
+    span.textContent = text;
+    span.dataset.fresh = "";
+    if (cls) span.className = cls;
+    return span;
+  };
   $$("[data-repo]").forEach(async (el) => {
     const repo = el.dataset.repo;
     const key = "repo:" + repo;
     let info = store.get(key, 30 * 60 * 1000);
     if (!info) {
-      try {
-        const base = "https://api.github.com/repos/aranganrishikesh/" + repo;
-        const [meta, rel] = await Promise.allSettled([fetchJSON(base), fetchJSON(base + "/releases/latest")]);
-        if (meta.status !== "fulfilled") return;
-        info = {
-          stars: meta.value.stargazers_count,
-          pushed: meta.value.pushed_at,
-          version: rel.status === "fulfilled" ? rel.value.tag_name : null,
-        };
-        store.set(key, info);
-      } catch (e) { return; }
+      const file = await repoFile;
+      info = file && file.repos && file.repos[repo];
+      if (!info) {
+        try { info = await fromApi(repo); } catch (e) { info = null; }
+      }
+      if (!info) return;
+      store.set(key, info);
     }
-    const bits = [];
-    if (info.version) bits.push(`<span class="repo-meta__version" data-fresh>${info.version.replace(/^[^v\d]*/, "")}</span>`);
-    if (info.stars > 0) bits.push(`<span data-fresh>★ ${info.stars}</span>`);
-    if (info.pushed) bits.push(`<span data-fresh>Updated ${ago(info.pushed)}</span>`);
-    el.insertAdjacentHTML("beforeend", bits.join(""));
+    const stars = Number(info.stars);
+    if (typeof info.version === "string" && info.version) el.append(metaSpan(info.version.replace(/^[^v\d]*/, ""), "repo-meta__version"));
+    if (stars > 0) el.append(metaSpan(`★ ${stars}`));
+    if (info.pushed && !Number.isNaN(Date.parse(info.pushed))) el.append(metaSpan(`Updated ${ago(info.pushed)}`));
   });
-
-  /* ================================================ cards: spotlight edge */
-  const cardList = $(".cards");
-  if (cardList && !reduceMotion) {
-    cardList.addEventListener("pointermove", (event) => {
-      $$(".card", cardList).forEach((card) => {
-        const r = card.getBoundingClientRect();
-        card.style.setProperty("--mx", event.clientX - r.left + "px");
-        card.style.setProperty("--my", event.clientY - r.top + "px");
-      });
-    });
-    cardList.addEventListener("pointerleave", () => $$(".card", cardList).forEach((c) => { c.style.removeProperty("--mx"); c.style.removeProperty("--my"); }));
-  }
 
   /* ================================================ theme switch */
   const themeBtn = $("#theme-switch");
